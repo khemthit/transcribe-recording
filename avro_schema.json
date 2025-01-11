@@ -1,0 +1,31 @@
+{
+    "type": "record",
+    "name": "TranscriptionRecord",
+    "fields": [
+      {
+        "name": "audio_file",
+        "type": "string"
+      },
+      {
+        "name": "transcription_result",
+        "type": {
+          "type": "array",
+          "items": {
+            "type": "record",
+            "name": "SpeechSegment",
+            "fields": [
+              { "name": "speaker",    "type": "string" },
+              { "name": "text",       "type": "string" },
+              {
+                "name": "timestamp",
+                "type": {
+                  "type": "array",
+                  "items": "float"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
